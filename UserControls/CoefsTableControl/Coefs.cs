@@ -1,10 +1,12 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using System.Collections;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 
 namespace UserControls.CoefsTableControl
 {
-    public class Coefs : ObservableObject
+    public class Coefs : ObservableObject, IEnumerable<Coef>
     {
         private ObservableCollection<Coef> _items = new();
         public ObservableCollection<Coef> Items
@@ -41,5 +43,15 @@ namespace UserControls.CoefsTableControl
 
         private void ItemPropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
             => CoefValueChanged?.Invoke((Coef)sender);
+
+        public IEnumerator<Coef> GetEnumerator()
+        {
+            throw new System.NotImplementedException();
+        }
+
+        IEnumerator IEnumerable.GetEnumerator()
+        {
+            return GetEnumerator();
+        }
     }
 }

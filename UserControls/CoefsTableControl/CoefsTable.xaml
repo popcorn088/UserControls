@@ -17,7 +17,7 @@
     <Grid>
         <controls:DataGrid
             x:Name="coefsDataGrid"
-            ItemsSource="{x:Bind Coefs.Items, Mode=OneWay}"
+            ItemsSource="{x:Bind Coefs, Mode=OneWay}"
             AutoGenerateColumns="False"
             SelectionChanged="SelectionChanged"
             VerticalScrollBarVisibility="Auto"

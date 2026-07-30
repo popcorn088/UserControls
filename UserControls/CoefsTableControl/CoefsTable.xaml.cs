@@ -2,6 +2,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 
 // To learn more about WinUI, the WinUI project structure,
@@ -112,16 +113,16 @@ namespace UserControls.CoefsTableControl
         {
             var coef = new Coef
             {
-                Index = Coefs.Items.Count,
+                Index = Coefs.Count(),
                 Value = 0,
             };
-            Coefs.Items.Add(coef);
+            Coefs.Append(coef);
         }
 
         private void RemoveClicked(object sender, RoutedEventArgs e)
         {
             List<Coef> coefList = new();
-            foreach (Coef coef in Coefs.Items)
+            foreach (Coef coef in Coefs)
             {
                 if (coef.IsSelected == true)
                 {
@@ -131,7 +132,7 @@ namespace UserControls.CoefsTableControl
 
             foreach (Coef coef in coefList)
             {
-                Coefs.Items.Remove(coef);
+                ///Coefs.Remove(coef);
             }
         }
 

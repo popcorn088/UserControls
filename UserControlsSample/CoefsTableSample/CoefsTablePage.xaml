@@ -22,7 +22,7 @@
         <coefstable:CoefsTable
             Grid.Row="0"
             x:Name="CoefsTable"
-            Coefs="{x:Bind viewModel.Coefs, Mode=OneWay}"
+            Coefs="{x:Bind viewModel.Coefs}"
             StringFormat="{x:Bind viewModel.StringFormat, Mode=TwoWay}"
             IndexColumnHeader="{x:Bind viewModel.IndexColumnHeader, Mode=TwoWay}"
             ValueColumnHeader="{x:Bind viewModel.ValueColumnHeader, Mode=TwoWay}"
