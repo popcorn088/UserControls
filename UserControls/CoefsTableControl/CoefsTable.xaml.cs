@@ -116,7 +116,7 @@ namespace UserControls.CoefsTableControl
                 Index = Coefs.Count(),
                 Value = 0,
             };
-            Coefs.Append(coef);
+            Coefs.Add(coef);
         }
 
         private void RemoveClicked(object sender, RoutedEventArgs e)
@@ -138,6 +138,7 @@ namespace UserControls.CoefsTableControl
 
         private void SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
+            /*
             foreach (Coef item in e.AddedItems.Cast<Coef>())
             {
                 item.IsSelected = true;
@@ -145,7 +146,7 @@ namespace UserControls.CoefsTableControl
             foreach (Coef item in e.RemovedItems.Cast<Coef>())
             {
                 item.IsSelected = false;
-            }
+            }*/
         }
     }
 }

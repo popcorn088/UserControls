@@ -54,7 +54,7 @@ namespace UserControlsSample.CoefsTableSample
                     Index = i,
                     Value = (decimal)random.NextDouble(),
                 };
-                _coefs.Items.Add(item);
+                _coefs.Add(item);
             }
         }
 
