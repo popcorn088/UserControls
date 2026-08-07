@@ -58,7 +58,7 @@ namespace UserControlsSample.CoefsTableSample
             }
         }
 
-        private void CoefsChanged(Coef coef)
+        private void CoefsChanged(List<int> index)
         {
 
         }
