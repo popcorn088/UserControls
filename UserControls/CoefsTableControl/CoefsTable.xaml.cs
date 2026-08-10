@@ -15,12 +15,12 @@ namespace UserControls.CoefsTableControl
         public static readonly DependencyProperty CoefsProperty
             = DependencyProperty.Register(
                 nameof(Coefs),
-                typeof(Coefs),
+                typeof(ObservableCollection<Coef>),
                 typeof(CoefsTable),
-                new PropertyMetadata(new Coefs()));
-        public Coefs Coefs
+                new PropertyMetadata(new ObservableCollection<Coef>()));
+        public ObservableCollection<Coef> Coefs
         {
-            get => (Coefs)this.GetValue(CoefsProperty);
+            get => (ObservableCollection<Coef>)this.GetValue(CoefsProperty);
             set => this.SetValue(CoefsProperty, value);
         }
         public static readonly DependencyProperty IndexColumnHeaderProperty
