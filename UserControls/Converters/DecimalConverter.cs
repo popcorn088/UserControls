@@ -1,8 +1,6 @@
-﻿using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Data;
+﻿using Microsoft.UI.Xaml.Data;
 using System;
 using System.Globalization;
-using Windows.ApplicationModel.Activation;
 
 namespace UserControls.Converters
 {
@@ -33,7 +31,7 @@ namespace UserControls.Converters
                     return lastNumber;
                 }
             }
-            
+
             return 0m;
         }
     }
