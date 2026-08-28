@@ -1,9 +1,16 @@
+using CommunityToolkit.WinUI.UI.Controls;
+using Microsoft.UI.Input;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Controls.Primitives;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
+using Windows.ApplicationModel.DataTransfer;
+using Windows.System;
+using Windows.UI.Core;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -104,6 +111,34 @@ namespace UserControls.CoefsTableControl
             set => SetValue(ValueAlignmentProperty, value);
         }
 
+        public FlyoutBase DataGridContextFlyout
+        {
+            get => CoefsDataGrid.ContextFlyout;
+            set => CoefsDataGrid.ContextFlyout = value;
+        }
+        public static readonly DependencyProperty IsReadOnlyProperty
+            = DependencyProperty.Register(
+                nameof(IsReadOnly),
+                typeof(bool),
+                typeof(bool),
+                new PropertyMetadata(false, OnIsReadOnlyPropertyChanged));
+
+        private static void OnIsReadOnlyPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            if (d is CoefsTable coefsTable)
+            {
+                coefsTable.valueColumn.IsReadOnly = (bool)e.NewValue;
+            }
+        }
+
+        public bool IsReadOnly
+        {
+            get => (bool)GetValue(IsReadOnlyProperty);
+            set => SetValue(IsReadOnlyProperty, value);
+        }
+
+        private static readonly string[] separator = ["\t", ","];
+
         public CoefsTable()
         {
             this.InitializeComponent();
@@ -136,17 +171,57 @@ namespace UserControls.CoefsTableControl
             }
         }
 
-        private void SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private static bool IsKeyDown(VirtualKey key)
         {
-            /*
-            foreach (Coef item in e.AddedItems.Cast<Coef>())
+            return InputKeyboardSource.GetKeyStateForCurrentThread(key).HasFlag(CoreVirtualKeyStates.Down);
+        }
+
+        private async void CoefsDataGridKeyDown(object sender, Microsoft.UI.Xaml.Input.KeyRoutedEventArgs e)
+        {
+            if (IsKeyDown(VirtualKey.Control) && IsKeyDown(VirtualKey.V) && !IsReadOnly)
             {
-                item.IsSelected = true;
+                if (sender is DataGrid dataGrid)
+                {
+                    if (dataGrid is null)
+                    {
+                        return;
+                    }
+
+                    if (dataGrid.SelectedItem is Coef coef)
+                    {
+                        var selectedIndex = Coefs.IndexOf(coef);
+                        var list = GetFromClipboard();
+
+                        for (int i = 0; i < list.Result.Count; i++)
+                        {
+                            if (decimal.TryParse(list.Result[i], out decimal dec) && (selectedIndex + i < Coefs.Count))
+                            {
+                                Coefs[selectedIndex + i].Value = dec;
+                            }
+                        }
+                    }
+                }
             }
-            foreach (Coef item in e.RemovedItems.Cast<Coef>())
+        }
+
+        private async static Task<List<string>> GetFromClipboard()
+        {
+            var dataPackageView = Clipboard.GetContent();
+            if (dataPackageView.Contains(StandardDataFormats.Text) is true)
             {
-                item.IsSelected = false;
-            }*/
+                var clipboardStr = await dataPackageView.GetTextAsync();
+                var lines = clipboardStr.Split(new string[] { Environment.NewLine }, StringSplitOptions.RemoveEmptyEntries);
+                var list = new List<string>();
+                foreach (var line in lines)
+                {
+                    var str = line.Split(separator, StringSplitOptions.RemoveEmptyEntries)[0];
+                    list.Add(str);
+                }
+
+                return list;
+            }
+
+            return null;
         }
     }
 }

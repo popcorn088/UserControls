@@ -16,10 +16,10 @@
     </UserControl.Resources>
     <Grid>
         <controls:DataGrid
-            x:Name="coefsDataGrid"
+            x:Name="CoefsDataGrid"
             ItemsSource="{x:Bind Coefs, Mode=OneWay}"
             AutoGenerateColumns="False"
-            SelectionChanged="SelectionChanged"
+            KeyDown="CoefsDataGridKeyDown"
             VerticalScrollBarVisibility="Auto"
             HorizontalScrollBarVisibility="Auto">
             <controls:DataGrid.Columns>
@@ -36,9 +36,9 @@
                     Binding="{Binding Value, Converter={StaticResource DecimalConveter}, Mode=TwoWay}"/>
             </controls:DataGrid.Columns>
             <controls:DataGrid.ContextFlyout>
-                <MenuFlyout>
-                    <MenuFlyoutItem Text="Add" Click="AddClicked"/>
-                    <MenuFlyoutItem Text="Remove" Click="RemoveClicked"/>
+                <MenuFlyout x:Name="CoefsMenuFlyout">
+                    <MenuFlyoutItem x:Name="CoefsAdd" Text="Add" Click="AddClicked"/>
+                    <MenuFlyoutItem x:Name="CoefsRemove" Text="Remove" Click="RemoveClicked"/>
                 </MenuFlyout>
             </controls:DataGrid.ContextFlyout>
         </controls:DataGrid>
