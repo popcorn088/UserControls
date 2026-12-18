@@ -146,9 +146,10 @@ namespace UserControls.CoefsTableControl
 
         private void AddClicked(object sender, RoutedEventArgs e)
         {
+            var max = Coefs.Max(x => x.Index);
             var coef = new Coef
             {
-                Index = Coefs.Count(),
+                Index = max + 1,
                 Value = 0,
             };
             Coefs.Add(coef);
@@ -156,18 +157,15 @@ namespace UserControls.CoefsTableControl
 
         private void RemoveClicked(object sender, RoutedEventArgs e)
         {
-            List<Coef> coefList = new();
-            foreach (Coef coef in Coefs)
+            var selected = new List<Coef>();
+            foreach (var item in CoefsDataGrid.SelectedItems)
             {
-                if (coef.IsSelected == true)
-                {
-                    coefList.Add(coef);
-                }
+                selected.Add((Coef)item);
             }
 
-            foreach (Coef coef in coefList)
+            foreach (var item in selected)
             {
-                ///Coefs.Remove(coef);
+                Coefs.Remove(item);
             }
         }
 
@@ -194,9 +192,9 @@ namespace UserControls.CoefsTableControl
 
                         for (int i = 0; i < list.Result.Count; i++)
                         {
-                            if (decimal.TryParse(list.Result[i], out decimal dec) && (selectedIndex + i < Coefs.Count))
+                            if (double.TryParse(list.Result[i], out double number) && (selectedIndex + i < Coefs.Count))
                             {
-                                Coefs[selectedIndex + i].Value = dec;
+                                Coefs[selectedIndex + i].Value = number;
                             }
                         }
                     }
@@ -210,7 +208,7 @@ namespace UserControls.CoefsTableControl
             if (dataPackageView.Contains(StandardDataFormats.Text) is true)
             {
                 var clipboardStr = await dataPackageView.GetTextAsync();
-                var lines = clipboardStr.Split(new string[] { Environment.NewLine }, StringSplitOptions.RemoveEmptyEntries);
+                var lines = clipboardStr.Split([Environment.NewLine], StringSplitOptions.RemoveEmptyEntries);
                 var list = new List<string>();
                 foreach (var line in lines)
                 {

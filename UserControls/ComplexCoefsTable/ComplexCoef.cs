@@ -6,14 +6,14 @@ namespace UserControls.ComplexCoefsTable
     public class ComplexCoef : ObservableObject
     {
         public int Index { get; set; }
-        private decimal _real;
-        public decimal Real
+        private double _real;
+        public double Real
         {
             get => _real;
             set => SetProperty(ref _real, value);
         }
-        private decimal _imaginary;
-        public decimal Imaginary
+        private double _imaginary;
+        public double Imaginary
         {
             get => _imaginary;
             set => SetProperty(ref _imaginary, value);

@@ -22,7 +22,7 @@
             Nick="{x:Bind viewModel.Nick, Mode=TwoWay}"
             Maximum="{x:Bind viewModel.Max, Mode=TwoWay}"
             Minimum="{x:Bind viewModel.Min, Mode=TwoWay}"
-            Value="{Binding Value, Mode=TwoWay}"
+            Value="{x:Bind viewModel.Value, Mode=TwoWay}"
             StringFormat="{x:Bind viewModel.StringFormat, Mode=TwoWay}"
             TextAlignment="{x:Bind viewModel.TextBoxAlignment, Mode=TwoWay, Converter={StaticResource TextBoxAlignmentConverter}}"/>
         <TextBlock Text="Nick"/>

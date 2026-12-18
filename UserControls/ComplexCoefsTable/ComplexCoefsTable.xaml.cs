@@ -1,6 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 
 // To learn more about WinUI, the WinUI project structure,
@@ -13,12 +14,12 @@ namespace UserControls.ComplexCoefsTable
         public static readonly DependencyProperty ComplexCoefsProperty
             = DependencyProperty.Register(
                 nameof(ComplexCoefs),
-                typeof(ComplexCoefs),
+                typeof(ObservableCollection<ComplexCoef>),
                 typeof(ComplexCoefsTable),
-                new PropertyMetadata(new ComplexCoefs()));
-        public ComplexCoefs ComplexCoefs
+                new PropertyMetadata(new ObservableCollection<ComplexCoef>()));
+        public ObservableCollection<ComplexCoef> ComplexCoefs
         {
-            get => (ComplexCoefs)this.GetValue(ComplexCoefsProperty);
+            get => (ObservableCollection<ComplexCoef>)this.GetValue(ComplexCoefsProperty);
             set => this.SetValue(ComplexCoefsProperty, value);
         }
         public static readonly DependencyProperty IndexColumnHeaderProperty
@@ -152,17 +153,17 @@ namespace UserControls.ComplexCoefsTable
         {
             var complexCoef = new ComplexCoef
             {
-                Index = ComplexCoefs.Items.Count,
+                Index = ComplexCoefs.Count,
                 Real = 0,
                 Imaginary = 0,
             };
-            ComplexCoefs.Items.Add(complexCoef);
+            ComplexCoefs.Add(complexCoef);
         }
 
         private void RemoveClicked(object sender, RoutedEventArgs e)
         {
-            List<ComplexCoef> complexCoefList = new();
-            foreach (ComplexCoef complexCoef in ComplexCoefs.Items)
+            List<ComplexCoef> complexCoefList = [];
+            foreach (ComplexCoef complexCoef in ComplexCoefs)
             {
                 if (complexCoef.IsSelected == true)
                 {
@@ -172,7 +173,7 @@ namespace UserControls.ComplexCoefsTable
 
             foreach (ComplexCoef complexCoef in complexCoefList)
             {
-                ComplexCoefs.Items.Remove(complexCoef);
+                ComplexCoefs.Remove(complexCoef);
             }
         }
     }

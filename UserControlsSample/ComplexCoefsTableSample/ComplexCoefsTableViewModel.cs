@@ -1,19 +1,15 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using UserControls.ComplexCoefsTable;
-using System.Numerics;
-using Microsoft.UI.Xaml;
 using UserControls.Enums;
 
 namespace UserControlsSample.ComplexCoefsTableSample
 {
     public class ComplexCoefsTableViewModel : ObservableObject
     {
-        public ComplexCoefs ComplexCoefs { get; } = new();
+        public ObservableCollection<ComplexCoef> ComplexCoefs { get; } = [];
         private string _indexColumnHeader = "Index";
         public string IndexColumnHeader
         {
@@ -46,20 +42,20 @@ namespace UserControlsSample.ComplexCoefsTableSample
         }
         public ComplexCoefsTableViewModel()
         {
-            ComplexCoefs.ComplexCoefValueChanged += ComplexCoefsChanged;
+            ComplexCoefs.CollectionChanged += ComplexCoefsChanged;
             var random = new Random();
             for (int i = 0; i < 20; i++)
             {
-                ComplexCoefs.Items.Add(new ComplexCoef()
+                ComplexCoefs.Add(new ComplexCoef()
                 {
                     Index = i,
-                    Real = (decimal)random.NextDouble(),
-                    Imaginary = (decimal)random.NextDouble(),
+                    Real = random.NextDouble(),
+                    Imaginary = random.NextDouble(),
                 });
             }
         }
 
-        private void ComplexCoefsChanged(ComplexCoef coef)
+        private void ComplexCoefsChanged(object sender, NotifyCollectionChangedEventArgs e)
         {
 
         }

@@ -1,21 +1,15 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
-using Microsoft.UI.Xaml;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using UserControls.CoefsTableControl;
 using UserControls.Enums;
-using WinRT;
 
 namespace UserControlsSample.CoefsTableSample
 {
     public class CoefsTablePageViewModel : ObservableObject
     {
-        private readonly Coefs _coefs = new();
-        public Coefs Coefs
+        private readonly ObservableCollection<Coef> _coefs = [];
+        public ObservableCollection<Coef> Coefs
         {
             get => _coefs;
         }
@@ -45,22 +39,16 @@ namespace UserControlsSample.CoefsTableSample
         }
         public CoefsTablePageViewModel()
         {
-            _coefs.CoefValueChanged += CoefsChanged;
             var random = new Random();
             for (int i = 0; i < 30; i++)
             {
                 Coef item = new()
                 {
                     Index = i,
-                    Value = (decimal)random.NextDouble(),
+                    Value = random.NextDouble(),
                 };
                 _coefs.Add(item);
             }
-        }
-
-        private void CoefsChanged(List<int> index)
-        {
-
         }
     }
 }

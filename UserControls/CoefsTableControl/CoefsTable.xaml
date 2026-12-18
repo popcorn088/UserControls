@@ -23,17 +23,27 @@
             VerticalScrollBarVisibility="Auto"
             HorizontalScrollBarVisibility="Auto">
             <controls:DataGrid.Columns>
-                <controls:DataGridTextColumn
+                <controls:DataGridTemplateColumn
                     x:Name="indexColumn"
                     IsReadOnly="True"
                     Header="{x:Bind IndexColumnHeader}"
-                    Visibility="{x:Bind IndexColumnVisibility}"
-                    Binding="{Binding Index}"/>
-                <controls:DataGridTextColumn
+                    Visibility="{x:Bind IndexColumnVisibility}">
+                    <controls:DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="local:Coef">
+                            <TextBlock Text="{x:Bind Index}"/>
+                        </DataTemplate>
+                    </controls:DataGridTemplateColumn.CellTemplate>
+                </controls:DataGridTemplateColumn>
+                <controls:DataGridTemplateColumn
                     x:Name="valueColumn"
                     Width="1*"
-                    Header="{x:Bind ValueColumnHeader}"
-                    Binding="{Binding Value, Converter={StaticResource DecimalConveter}, Mode=TwoWay}"/>
+                    Header="{x:Bind ValueColumnHeader}">
+                    <controls:DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="local:Coef">
+                            <TextBox Text="{x:Bind Value, Mode=TwoWay}"/>
+                        </DataTemplate>
+                    </controls:DataGridTemplateColumn.CellTemplate>
+                </controls:DataGridTemplateColumn>
             </controls:DataGrid.Columns>
             <controls:DataGrid.ContextFlyout>
                 <MenuFlyout x:Name="CoefsMenuFlyout">

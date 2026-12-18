@@ -1,18 +1,7 @@
-using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
-using Microsoft.UI.Xaml.Data;
-using Microsoft.UI.Xaml.Input;
-using Microsoft.UI.Xaml.Media;
-using Microsoft.UI.Xaml.Navigation;
 using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Runtime.InteropServices.WindowsRuntime;
 using UserControls.Enums;
-using Windows.Foundation;
-using Windows.Foundation.Collections;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -25,7 +14,7 @@ namespace UserControlsSample.NumericUpDownSample
     public sealed partial class NumericUpDownPage : Page
     {
         private readonly NumericUpDownPageViewModel viewModel;
-        public IEnumerable<TextBoxAlignment> TextBoxAlignments { get; private set; } = Enum.GetValues(typeof(TextBoxAlignment)).Cast<TextBoxAlignment>();
+        public IEnumerable<TextBoxAlignment> TextBoxAlignments { get; private set; } = Enum.GetValues<TextBoxAlignment>();
         public NumericUpDownPage()
         {
             this.InitializeComponent();

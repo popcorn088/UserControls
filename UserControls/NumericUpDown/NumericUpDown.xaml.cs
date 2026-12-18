@@ -97,7 +97,7 @@ namespace UserControls.NumericUpDown
             get => (TextAlignment)GetValue(TextAlignmentProperty);
             set => SetValue(TextAlignmentProperty, value);
         }
-        public static readonly TextAlignment[] TextAlignments = Enum.GetValues<TextAlignment>().Cast<TextAlignment>().ToArray();
+        public static readonly TextAlignment[] TextAlignments = [.. Enum.GetValues<TextAlignment>().Cast<TextAlignment>()];
         RelayCommand<string> UpCommand { get; }
         RelayCommand<string> DownCommand { get; }
         public NumericUpDown()

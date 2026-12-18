@@ -16,34 +16,54 @@
     </UserControl.Resources>
     <Grid>
         <controls:DataGrid
-            ItemsSource="{x:Bind ComplexCoefs.Items, Mode=OneWay}"
+            ItemsSource="{x:Bind ComplexCoefs, Mode=OneWay}"
             AutoGenerateColumns="False"
             VerticalScrollBarVisibility="Auto"
             HorizontalScrollBarVisibility="Auto"
             SelectionChanged="SelectionChanged">
             <controls:DataGrid.Columns>
-                <controls:DataGridCheckBoxColumn
+                <controls:DataGridTemplateColumn
                     x:Name="checkBoxColumn"
-                    Binding="{Binding IsChecked, Mode=TwoWay}"
                     Visibility="{x:Bind CheckBoxColumnVisibility}"
                     Width="50"
-                    CanUserResize="False"/>
-                <controls:DataGridTextColumn
+                    CanUserResize="False">
+                    <controls:DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="local:ComplexCoef">
+                            <CheckBox IsChecked="{x:Bind IsChecked, Mode=TwoWay}"/>
+                        </DataTemplate>
+                    </controls:DataGridTemplateColumn.CellTemplate>
+                </controls:DataGridTemplateColumn>
+                <controls:DataGridTemplateColumn
                     x:Name="indexColumn"
-                    Binding="{Binding Index}"
                     Visibility="{x:Bind IndexColumnVisibility}"
                     Header="{x:Bind IndexColumnHeader}"
-                    IsReadOnly="True"/>
-                <controls:DataGridTextColumn
+                    IsReadOnly="True">
+                    <controls:DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="local:ComplexCoef">
+                            <TextBlock Text="{x:Bind Index}"/>
+                        </DataTemplate>
+                    </controls:DataGridTemplateColumn.CellTemplate>
+                </controls:DataGridTemplateColumn>
+                <controls:DataGridTemplateColumn
                     x:Name="realColumn"
                     Width="1*"
-                    Binding="{Binding Real, Converter={StaticResource DecimalConverter}}"
-                    Header="{x:Bind RealColumnHeader}"/>
-                <controls:DataGridTextColumn
+                    Header="{x:Bind RealColumnHeader}">
+                    <controls:DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="local:ComplexCoef">
+                            <TextBox Text="{x:Bind Real, Mode=TwoWay}"/>
+                        </DataTemplate>
+                    </controls:DataGridTemplateColumn.CellTemplate>
+                </controls:DataGridTemplateColumn>
+                <controls:DataGridTemplateColumn
                     x:Name="imaginaryColumn"
                     Width="1*"
-                    Binding="{Binding Imaginary, Converter={StaticResource DecimalConverter}}"
-                    Header="{x:Bind ImaginaryColumnHeader}"/>
+                    Header="{x:Bind ImaginaryColumnHeader}">
+                    <controls:DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="local:ComplexCoef">
+                            <TextBox Text="{x:Bind Imaginary, Mode=TwoWay}"/>
+                        </DataTemplate>
+                    </controls:DataGridTemplateColumn.CellTemplate>
+                </controls:DataGridTemplateColumn>
             </controls:DataGrid.Columns>
             <controls:DataGrid.ContextFlyout>
                 <MenuFlyout>
